@@ -2001,7 +2001,7 @@
 
                     document.body.removeChild(textcopy);
 
-                    state? success('提示可能不准确（http协议）') : failed('未知错误');
+                    state? success('提示可能不准确（不安全环境）') : failed('未知错误');
                 }
             }
             const shadowabled = ["buttb15", "buttb16"];
@@ -2135,6 +2135,7 @@
                 }
             })();
             //bjlisnr你毕业了🧑‍🎓
+            location.protocol === "http:" && alert(`注意：\n在公网使用http协议访问此网站可能有风险。将链接前缀改成https来解决。location.protocol: ${location.protocol}`);
         </script>
     </body>
 </html>
