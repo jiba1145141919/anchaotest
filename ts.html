@@ -259,7 +259,7 @@
                 width                 : 30rem;
                 max-width             : 95vw;
                 height                : auto;
-                background            : linear-gradient(180deg, var(--minorshade) -100%, var(--majorstroke) 30%);
+                background            : linear-gradient(180deg, var(--minorshade) -50%, var(--majorstroke) 50%);
                 outline               : thin dashed var(--majorstroke);
                 & h3, & p {
                     margin            : 1rem 0;
@@ -366,19 +366,19 @@
                 font-size             : 1.5rem;
             }
             :is(#result1, #result2, #result3, #finalback, #share) img:not(#jbguang) {
-                height            : 100%;
-                aspect-ratio      : 1 / 1;
-                object-fit        : cover;
-                object-position   : center;
-                border-radius     : 0.1rem;
-                margin            : 0;
-                border            : thin dotted var(--minorshade);
+                height                : 100%;
+                aspect-ratio          : 1 / 1;
+                object-fit            : cover;
+                object-position       : center;
+                border-radius         : 0.1rem;
+                margin                : 0;
+                border                : thin dotted var(--minorshade);
             }
             #switbox img:not(#jbguang) {
-                margin-left   : auto;
+                margin-left           : auto;
             }
             #choosebox img:not(#jbguang) {
-                margin-right  : auto;
+                margin-right          : auto;
             }
             #choices {
                 margin                : 0.5rem;
@@ -1987,7 +1987,7 @@
             function copyfun() {
                 const success = a => copyla.textContent = `复制成功✨！${a}`;
                 const failed  = e => copyla.textContent = `发生错误💥：${e}`;
-                if (!navigator.clipboard) {
+                if (navigator.clipboard) {
                     navigator.clipboard.writeText(sharetext.textContent)
                     .then(() => success(''))
                     .catch(e => failed(e));
