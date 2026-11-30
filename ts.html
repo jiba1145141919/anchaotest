@@ -26,7 +26,7 @@
                 touch-action          : manipulation;
             }
             html {
-                transition            : --majorcolor 0.5s ease-out, --minorcolor 0.5s ease-out, --minorshade 0.5s ease-out, --majorstroke 0.5s ease-out, --glass 0.5s ease-out;
+                transition            : --majorcolor 0.5s ease-out, --minorcolor 0.5s ease-out, --minorshade 0.5s ease-out, --majorstroke 0.5s ease-out, --glass 0.5s ease-out, --tips 0.5s ease-out, --glassshade 0.5s ease-out;
                 background            : linear-gradient(to bottom, #678 80%, var(--minorshade));
             }
             h1, h2, h3, p, a, label, span, button, header, footer, section, article, img, nav, main, div, progress {
@@ -103,19 +103,17 @@
                 color                 : var(--tips);
             }
             #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p:not(nav), #maindiv span, #maindiv button:not(#switch), #maindiv caption, #maindiv label {
-                text-shadow           : 
-                    -0.04em -0.04em var(--majorstroke),
-                     0.04em -0.04em var(--majorstroke),
-                    -0.04em  0.04em var(--majorstroke),
-                     0.04em  0.04em var(--majorstroke),
-                    -0.05em     0em var(--majorstroke),
-                        0em  0.05em var(--majorstroke),
-                     0.05em     0em var(--majorstroke),
-                        0em -0.05em var(--majorstroke);
+                text-shadow           : var(--strokestyle);
             }
             @supports ((paint-order: stroke fill) and (-webkit-text-stroke: 1px #000)) {
-                .webkitstroke {
-                    text-shadow         : none !important;
+                .webkitstroke:not(#jbguang):not(#jbguang) {
+                /* .webkitstroke */
+                    &:not(button) {
+                        text-shadow     : none;
+                    }
+                    &:is(button) {
+                        text-shadow     : 0 0.05em 0.05em var(--glassshade);
+                    }
                     /* stroke 0.15 rem  0.1em 0.05em*/
                     -webkit-text-stroke : 0.1em var(--majorstroke);
                     paint-order         : stroke fill;
@@ -165,13 +163,14 @@
                 font-weight           : 500;
                 -webkit-appearance    : none;
                 appearance            : none;
+                -webkit-tap-highlight-color : var(--minorshade);
             } 
             #maindiv button:not(#goback) {
                 display               : flex;
             }
             #maindiv button:not(#switch) {
                 border                : thin solid var(--majorcolor);
-                box-shadow            : 1px 1px var(--minorshade), inset 1px 1px var(--minorshade);
+                box-shadow            : 0 0.05em 0.1em var(--minorshade), inset 0 0.05em 0.2em var(--glassshade);
                 font-size             : 1.2rem;
                 background-color      : var(--glass);
             }
@@ -182,8 +181,16 @@
             #maindiv button:focus {
                 outline               : 0 0 1px var(--minorshade);
             }
-            #maindiv button:active {
+            #maindiv:not(#jbguang):not(#jbguang):not(#jbguang) button:active {
                 filter                : brightness(1.1);
+                box-shadow            : none;
+                transform             : translateY(4%);
+                &:not(.webkitstroke) {
+                    text-shadow       : var(--strokestyle);
+                }
+                &.webkitstroke {
+                    text-shadow       : none;
+                }
             }
             #maindiv table {
                 border-collapse       : collapse;
@@ -209,7 +216,7 @@
                 background            : var(--majorcolor);
                 border                : thin solid var(--minorshade);
                 outline               : none;
-                border-radius         : 99px;
+                border-radius         : 100vh;
                 width                 : 50%;
                 aspect-ratio          : 20 / 1;
                 color                 : var(--minorcolor);
@@ -349,28 +356,28 @@
                 aspect-ratio          : 2 / 1;
                 margin                : 0.1rem;
             }
-            #result1, #result2, #result3, #finalback, #share {
+            :is(#result1, #result2, #result3, #finalback, #share):not(#jbguang):not(#jbguang) {
                 flex-basis            : 100%;
                 flex-shrink           : 1;
                 flex-grow             : 1;
                 margin                : 0.1rem;
                 padding               : 0.5rem;
                 height                : 100%;
-                font-size             : 1.8rem !important;
+                font-size             : 1.5rem;
             }
-            :is(#result1, #result2, #result3, #finalback, #share) img {
-                height            : 100% !important;
+            :is(#result1, #result2, #result3, #finalback, #share) img:not(#jbguang) {
+                height            : 100%;
                 aspect-ratio      : 1 / 1;
                 object-fit        : cover;
                 object-position   : center;
-                border-radius     : 5px;
+                border-radius     : 0.1rem;
                 margin            : 0;
                 border            : thin dotted var(--minorshade);
             }
-            #switbox img {
+            #switbox img:not(#jbguang) {
                 margin-left   : auto;
             }
-            #choosebox img {
+            #choosebox img:not(#jbguang) {
                 margin-right  : auto;
             }
             #choices {
@@ -457,19 +464,30 @@
                 flex-direction        : row;
                 justify-content       : center;
                 align-items           : center;
-                height                : 100%
+                height                : 100%;
                 width                 : 100%;
                 color                 : var(--minorcolor);
                 & div {
+                    display           : flex;
+                    flex-direction    : column;
+                    justify-content   : flex-start;
+                    align-items       : center;
                     flex-shrink       : 1;
                     height            : 100%;
-                    width             : 70%;
+                    flex-grow         : 1;
                     margin            : 0;
                     padding           : 0;
+                    & h3 {
+                        margin-top    : auto;
+                    }
+                    & span {
+                        margin-bottom : auto;
+                    }
                 }
                 & img {
                     flex-shrink       : 1;
-                    width             : 30%;
+                    height            : 100%;
+                    max-width         : 35%;
                     margin            : 0;
                     padding           : 0;
                 }
@@ -546,7 +564,7 @@
                 width                 : 100%;
                 height                : 100%;
                 background-color      : var(--majorstroke);
-                border-radius         : 100px;
+                border-radius         : 100vh;
             }
             .Qremain::-webkit-progress-value {
                 background            : linear-gradient(90deg, var(--minorshade), var(--minorcolor));
@@ -572,9 +590,9 @@
                 align-items           : center;
                 margin                : 1rem;
             }
-            .Qpercent {
-                display               : inline !important;
-                width                 : auto !important;
+            .Qpercent:not(#jbguang) {
+                display               : inline;
+                width                 : auto;
             }
             .buttbox {
                 width                 : auto;
@@ -652,6 +670,17 @@
                 80%  { transform: translateX(-0.1rem); }
                 100% {                                 }
             }
+            :root {
+                --strokestyle         : 
+                        -0.04em -0.04em var(--majorstroke),
+                         0.04em -0.04em var(--majorstroke),
+                        -0.04em  0.04em var(--majorstroke),
+                         0.04em  0.04em var(--majorstroke),
+                        -0.05em     0em var(--majorstroke),
+                            0em  0.05em var(--majorstroke),
+                         0.05em     0em var(--majorstroke),
+                            0em -0.05em var(--majorstroke);
+            }
             @media (prefers-color-scheme: dark) {
                 :root {
                     --majorcolor      : #000024c9;
@@ -659,6 +688,7 @@
                     --minorshade      : #17b9;
                     --majorstroke     : #000024;
                     --glass           : #22224840;
+                    --glassshade      : #17b4;
                     --tips            : #5ac;
                 }
             }
@@ -669,6 +699,7 @@
                     --minorshade      : #4bf9;
                     --majorstroke     : #f8fdfd;
                     --glass           : #fbfefe40;
+                    --glassshade      : #4bf4;
                     --tips            : #58b;
                 }
             }
@@ -680,6 +711,7 @@
                 --minorshade          : #17b9;
                 --majorstroke         : #000024;
                 --glass               : #22224840;
+                --glassshade          : #17b4;
                 --tips                : #5ac;
             }
             [data-theme =  "day" ] {
@@ -688,6 +720,7 @@
                 --minorshade          : #4bf9;
                 --majorstroke         : #f8fdfd;
                 --glass               : #fbfefe40;
+                --glassshade          : #4bf4;
                 --tips                : #58b;
             }
             @property --majorcolor {
@@ -711,6 +744,16 @@
                 initial-value         : #114514;
             }
             @property --glass {
+                syntax                : "<color>";
+                inherits              : true;
+                initial-value         : #114514;
+            }
+            @property --glassshade {
+                syntax                : "<color>";
+                inherits              : true;
+                initial-value         : #114514;
+            }
+            @property --tips {
                 syntax                : "<color>";
                 inherits              : true;
                 initial-value         : #114514;
@@ -766,7 +809,7 @@
                         <p id="sharetext">我发现了一个神仙的sprunki黯巢au测试小游戏！我的天哪，我与<strong id="sharename"></strong>的相似度居然高达<strong id="shareper"></strong>！你也快来试试吧，点击即测：jiba1145141919.github.io/anchaotest/ts.html</p>
                         <div>
                             <button id="ok" type="button" onclick="justify.style.display = 'none'; copyla.textContent = '点击右侧按钮复制'">知道了。</button>
-                            <button id="copy" type="button" onclick="navigator.clipboard.writeText(sharetext.textContent); copyla.textContent = '复制成功！'"><img src="https://s1.imagehub.cc/images/2026/11/22/bb0516b1cc6be6ef15035030c2000e74.th.png" alt="复制到剪贴板"></button>
+                            <button id="copy" type="button" onclick="copyfun()"><img src="https://s1.imagehub.cc/images/2026/11/22/bb0516b1cc6be6ef15035030c2000e74.th.png" alt="复制到剪贴板"></button>
                         </div>
                         <label id="copyla" for="copy">点击右侧按钮复制</label>
                     </div>
@@ -1941,6 +1984,26 @@
             function share() {
                 justify.style.display = "flex";
             }
+            function copyfun() {
+                const success = a => copyla.textContent = `复制成功✨！${a}`;
+                const failed  = e => copyla.textContent = `发生错误💥：${e}`;
+                if (!navigator.clipboard) {
+                    navigator.clipboard.writeText(sharetext.textContent)
+                    .then(() => success(''))
+                    .catch(e => failed(e));
+                } else {
+                    const textcopy = document.createElement('textarea');
+                    textcopy.value = sharetext.textContent;
+                    document.body.appendChild(textcopy);
+                    
+                    textcopy.select();
+                    const state = document.execCommand('copy');
+
+                    document.body.removeChild(textcopy);
+
+                    state? success('提示可能不准确（http协议）') : failed('未知错误');
+                }
+            }
             const shadowabled = ["buttb15", "buttb16"];
             let   shatest     = function() {
                 requestAnimationFrame(
@@ -2065,7 +2128,7 @@
                 const Android = await android();
                 if (!Android) {
                     //检测到安卓玩家直接坠机
-                    mdiv.querySelectorAll(':is(p, h1, h2, h3, span, caption, label, button):not(#switch, nav *)').forEach(a => a.classList.add('webkitstroke'));
+                    mdiv.querySelectorAll(':is(p, h1, h2, h3, span, caption, label, button):not(#switch)').forEach(a => a.classList.add('webkitstroke'));
                     highlite.style.textShadow = "0 0 0.1em var(--minorshade)";
                 } else {
                     highlite.style.textShadow = `${getComputedStyle(highlite).textShadow}${', 0 0 0.2em var(--minorshade)'.repeat(4)}`;
