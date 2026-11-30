@@ -102,16 +102,25 @@
             #maindiv label {
                 color                 : var(--tips);
             }
-            #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p:not(nav), #maindiv span, #maindiv button:not(#switch), #maindiv caption, #maindiv label {
+            #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p:not(nav), #maindiv span, #maindiv caption, #maindiv label {
                 text-shadow           : var(--strokestyle);
             }
+            #maindiv button:not(#switch), #maindiv button span {
+                text-shadow           : var(--strokestyle), 0 0.07em 0.05em var(--glassshade);
+            }
+            #maindiv button img, #maindiv button:not(#switch) {
+                box-shadow            : 0 0.05em 0.1em -0.05em var(--minorshade), inset 0 0.05em 0.2em -0.05em var(--glassshade);
+            }
+            #maindiv progress {
+                box-shadow            : 0 2px 6px -2px var(--minorshade);
+            }
             @supports ((paint-order: stroke fill) and (-webkit-text-stroke: 1px #000)) {
-                .webkitstroke:not(#jbguang):not(#jbguang) {
+                .webkitstroke:not(#jbguang):not(#jbguang) :is(p, h1, h2, h3, span, caption, label, button:not(#switch)) {
                 /* .webkitstroke */
                     &:not(button) {
                         text-shadow     : none;
                     }
-                    &:is(button) {
+                    &:is(button), &:is(button span) {
                         text-shadow     : 0 0.05em 0.05em var(--glassshade);
                     }
                     /* stroke 0.15 rem  0.1em 0.05em*/
@@ -170,7 +179,6 @@
             }
             #maindiv button:not(#switch) {
                 border                : thin solid var(--majorcolor);
-                box-shadow            : 0 0.05em 0.1em var(--minorshade), inset 0 0.05em 0.2em var(--glassshade);
                 font-size             : 1.2rem;
                 background-color      : var(--glass);
             }
@@ -185,10 +193,10 @@
                 filter                : brightness(1.1);
                 box-shadow            : none;
                 transform             : translateY(4%);
-                &:not(.webkitstroke) {
+                &:not(.webkitstroke button) {
                     text-shadow       : var(--strokestyle);
                 }
-                &.webkitstroke {
+                &.webkitstroke button {
                     text-shadow       : none;
                 }
             }
@@ -338,8 +346,9 @@
                 flex-direction        : row;
                 justify-content       : center;
                 align-items           : center;
-                width                 : 70vw;
-                aspect-ratio          : 8 / 1;
+                width                 : 90vw;
+                max-width             : 45rem;
+                height                : 8rem;
                 margin                : 0.8rem;
                 padding               : 1rem;
                 box-shadow            : inset 0 1rem 4px -1rem var(--minorshade), inset 0 -1rem 4px -1rem var(--minorshade);
@@ -357,28 +366,31 @@
                 margin                : 0.1rem;
             }
             :is(#result1, #result2, #result3, #finalback, #share):not(#jbguang):not(#jbguang) {
+                display               : flex;
+                flex-direction        : row;
+                justify-content       : center;
+                align-items           : center;
                 flex-basis            : 100%;
                 flex-shrink           : 1;
                 flex-grow             : 1;
-                margin                : 0.1rem;
+                margin                : 0 0.1rem;
                 padding               : 0.5rem;
                 height                : 100%;
-                font-size             : 1.5rem;
+                & span {
+                    font-size         : 1.5rem;
+                    font-weight       : bold;
+                    flex-grow         : 1;
+                }
             }
             :is(#result1, #result2, #result3, #finalback, #share) img:not(#jbguang) {
-                height                : 100%;
+                max-height            : 100%;
+                max-width             : 40%;
                 aspect-ratio          : 1 / 1;
                 object-fit            : cover;
                 object-position       : center;
                 border-radius         : 0.1rem;
                 margin                : 0;
                 border                : thin dotted var(--minorshade);
-            }
-            #switbox img:not(#jbguang) {
-                margin-left           : auto;
-            }
-            #choosebox img:not(#jbguang) {
-                margin-right          : auto;
             }
             #choices {
                 margin                : 0.5rem;
@@ -399,7 +411,7 @@
                 animation             : startin 1s ease-out 0s 1 backwards;
             }
             #blkjvnb button, #blkjvnb input {
-                 animation            : startin 1s ease-out 2s 1 backwards;
+                animation             : startin 1s ease-out 2s 1 backwards;
             }
             #pasteh {
                 margin                : 1rem;
@@ -427,6 +439,7 @@
             #adbox {
                 width                 : 100%;
                 height                : 20rem;
+                min-height            : auto;
                 display               : flex;
                 flex-direction        : row;
                 justify-content       : center;
@@ -467,30 +480,8 @@
                 height                : 100%;
                 width                 : 100%;
                 color                 : var(--minorcolor);
-                & div {
-                    display           : flex;
-                    flex-direction    : column;
-                    justify-content   : flex-start;
-                    align-items       : center;
-                    flex-shrink       : 1;
-                    height            : 100%;
-                    flex-grow         : 1;
-                    margin            : 0;
-                    padding           : 0;
-                    & h3 {
-                        margin-top    : auto;
-                    }
-                    & span {
-                        margin-bottom : auto;
-                    }
-                }
-                & img {
-                    flex-shrink       : 1;
-                    height            : 100%;
-                    max-width         : 35%;
-                    margin            : 0;
-                    padding           : 0;
-                }
+                margin                : 0
+                padding               : 0.5rem;
             }
             #copyright {
                 display               : flex;
@@ -526,14 +517,21 @@
                 flex-direction        : column;
                 justify-content       : flex-start;
                 align-items           : center;
-                height                : 90%;
-                width                 : 60%;
+                height                : 100%;
+                width                 : 65%;
+                margin                : 0;
+                padding               : 1rem 0;
             }
             #shuai {
+                width                 : 35%;
                 height                : 100%;
+                background-image      : linear-gradient(155deg, var(--glass), var(--minorshade));
                 display               : block;
                 object-fit            : contain;
                 margin                : 1rem;
+                border-radius         : 0.2rem;
+                border                : medium outset var(--glassshade);
+                padding               : 0.4rem;
             }
             #graph {
                 width                 : clamp(6rem, 30vw, 31rem);
@@ -559,6 +557,7 @@
                 margin                : 0 0.3rem;
                 -webkit-appearance    : none;
                 appearance            : none;
+                border-radius         : 100vh;
             }
             .Qremain::-webkit-progress-bar {
                 width                 : 100%;
@@ -840,8 +839,8 @@
                 <p id="choices"></p>
                 <h3 style="margin: 3rem 0 0 0">更多选项</h3>
                 <div id="choosebox">
-                    <button type="button" id="finalback" onclick="heilan()"><img src="https://s1.imagehub.cc/images/2026/11/22/40fa15ca22818d8ac409d366a41fb0b7.th.png" alt="房紫图标。">回到守页。</button>
-                    <button type="button" id="share" onclick="share()"><img src="https://s1.imagehub.cc/images/2026/11/22/71aff682a625137539697bbe00f81f6c.th.png" alt="分享图标-三个点连在一起。">分想。</button>
+                    <button type="button" id="finalback" onclick="heilan()"><img src="https://s1.imagehub.cc/images/2026/11/22/40fa15ca22818d8ac409d366a41fb0b7.th.png" alt="房紫图标。"><span>回到守页。</span></button>
+                    <button type="button" id="share" onclick="share()"><img src="https://s1.imagehub.cc/images/2026/11/22/71aff682a625137539697bbe00f81f6c.th.png" alt="分享图标-三个点连在一起。"><span>分想。</span></button>
                 </div>
             </section>
             <nav id="backbox">
@@ -1924,7 +1923,7 @@
                 });
                 top3.forEach((a, b) =>
                     Object.assign(document.getElementById(`result${b + 1}`), {
-                        innerHTML : `结果${b + 1}<img src="${links[a]}" alt="${charnames[a]}的立绘">`,
+                        innerHTML : `<span>结果${b + 1}</span><img src="${links[a]}" alt="${charnames[a]}的立绘">`,
                         onclick   : setfinpa.bind(null, a)
                     })
                 );
@@ -2128,7 +2127,7 @@
                 const Android = await android();
                 if (!Android) {
                     //检测到安卓玩家直接坠机
-                    mdiv.querySelectorAll(':is(p, h1, h2, h3, span, caption, label, button):not(#switch)').forEach(a => a.classList.add('webkitstroke'));
+                    mdiv.classList.add('webkitstroke');
                     highlite.style.textShadow = "0 0 0.1em var(--minorshade)";
                 } else {
                     highlite.style.textShadow = `${getComputedStyle(highlite).textShadow}${', 0 0 0.2em var(--minorshade)'.repeat(4)}`;
