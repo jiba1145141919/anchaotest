@@ -96,32 +96,40 @@
                 background            : radial-gradient(circle farthest-corner at center, var(--majorcolor) 60%, var(--minorshade));
                 flex-grow             : 1;
             }
-            #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p, #maindiv span, #maindiv button:not(#switch), #maindiv caption {
+            #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p, #maindiv span, #maindiv button:not(#switch, .sincere), #maindiv caption {
                 color                 : var(--minorcolor);
             }
             #maindiv label {
                 color                 : var(--tips);
             }
             #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p:not(nav), #maindiv span, #maindiv caption, #maindiv label {
-                text-shadow           : var(--strokestyle);
+                &:not(.webkitstroke &) {
+                    text-shadow       : var(--strokestyle);
+                }
             }
-            #maindiv button:not(#switch), #maindiv button span {
+            #maindiv button:not(#switch, .webkitstroke button, .sincere), #maindiv button span:not(.webkitstroke span) {
                 text-shadow           : var(--strokestyle), 0 0.07em 0.05em var(--glassshade);
             }
-            #maindiv button img, #maindiv button:not(#switch) {
+            #maindiv button img, #maindiv button:not(#switch, .sincere) {
                 box-shadow            : 0 0.05em 0.1em -0.05em var(--minorshade), inset 0 0.05em 0.2em -0.05em var(--glassshade);
             }
             #maindiv progress {
                 box-shadow            : 0 2px 6px -2px var(--minorshade);
             }
+            #highlite:not(.webkitstroke #highlite) {
+                text-shadow           : var(--strokestyle), 0 0 0.2em var(--minorshade);
+            }
             @supports ((paint-order: stroke fill) and (-webkit-text-stroke: 1px #000)) {
-                .webkitstroke:not(#jbguang):not(#jbguang) :is(p, h1, h2, h3, span, caption, label, button:not(#switch)) {
+                .webkitstroke :is(p, h1, h2, h3, span, caption, label, button:not(#switch, .sincere)) {
                 /* .webkitstroke */
-                    &:not(button) {
+                    &:not(button, #highlite, button span) {
                         text-shadow     : none;
                     }
-                    &:is(button), &:is(button span) {
+                    &:is(button) {
                         text-shadow     : 0 0.05em 0.05em var(--glassshade);
+                    }
+                    &#highlite {
+                        text-shadow     : 0 0 0.1em var(--minorshade);
                     }
                     /* stroke 0.15 rem  0.1em 0.05em*/
                     -webkit-text-stroke : 0.1em var(--majorstroke);
@@ -187,9 +195,9 @@
                 animation             : none;
             }
             #maindiv button:focus {
-                outline               : 0 0 1px var(--minorshade);
+                outline               : 0 0 0.2em var(--minorshade);
             }
-            #maindiv:not(#jbguang):not(#jbguang):not(#jbguang) button:active {
+            #maindiv:not(#jbguang):not(#jbguang):not(#jbguang):not(#jbguang) button:active {
                 filter                : brightness(1.1);
                 box-shadow            : none;
                 transform             : translateY(4%);
@@ -206,16 +214,16 @@
                 width                 : 90%;
                 max-width             : 35rem;
                 margin                : 1rem;
-                & :is(th, td) {
+                th, td {
                     border            : 2px ridge var(--minorcolor);
                     color             : var(--minorcolor);
                     padding           : 0.5em;
                 }
-                & th {
+                th {
                     font-size         : 1.2rem;
                     font-weight       : bold;
                 }
-                & td {
+                td {
                     font-size         : 1rem;
                     font-weight       : normal; 
                 }
@@ -265,17 +273,15 @@
                 align-items           : center;
                 padding               : 0 0.5rem;
                 width                 : 30rem;
-                max-width             : 95vw;
                 height                : auto;
-                background            : linear-gradient(180deg, var(--minorshade) -50%, var(--majorstroke) 50%);
+                max-width             : 95vw;
+                max-height            : 95vh;
+                background            : linear-gradient(180deg, var(--minorshade) -50%, var(--majorstroke) 30%);
                 outline               : thin dashed var(--majorstroke);
-                & h3, & p {
+                h3, p, label {
                     margin            : 1rem 0;
                 }
-                & label {
-                    margin            : 1rem 0;
-                }
-                & div {
+                div {
                     margin            : 1rem 0 0 0;
                     display           : flex;
                     flex-direction    : row;
@@ -295,7 +301,7 @@
             }
             #copy {
                 aspect-ratio          : 1 / 1;
-                & img {
+                img {
                     height            : 100%;
                     aspect-ratio      : 1 / 1;
                 }
@@ -306,9 +312,6 @@
                 min-width             : clamp(9rem, 25vw, 31rem);
                 aspect-ratio          : 4 / 1;
             }
-            /*#highlite {
-                text-shadow           : 0 0 3px var(--minorshade);
-            }*/
             #switch {
                 color                 : transparent;
                 position              : absolute;
@@ -374,11 +377,11 @@
                 flex-shrink           : 1;
                 flex-grow             : 1;
                 margin                : 0 0.1rem;
-                padding               : 0.5rem;
+                padding               : 1%;
                 height                : 100%;
-                & span {
+                span {
                     font-size         : 1.5rem;
-                    font-weight       : bold;
+                    font-weight       : normal;
                     flex-grow         : 1;
                 }
             }
@@ -405,13 +408,13 @@
                 z-index               : -1;
             }
             #blkjvnb p, #blkjvnb label {
-                animation             : startin 1s ease-out 1s 1 backwards;
+                animation             : startin 0.5s cubic-bezier(0.2, 1.5, 1, 1) 0s 1 backwards;
             }
             #blkjvnb h1, #blkjvnb h3 {
-                animation             : startin 1s ease-out 0s 1 backwards;
+                animation             : startin 0.5s cubic-bezier(0.2, 1.5, 1, 1) 0.5s 1 backwards;
             }
             #blkjvnb button, #blkjvnb input {
-                animation             : startin 1s ease-out 2s 1 backwards;
+                animation             : startout 0.5s cubic-bezier(0.2, 1.5, 1, 1) 0.25s 1 backwards;
             }
             #pasteh {
                 margin                : 1rem;
@@ -455,7 +458,7 @@
                 align-items           : center;
                 background-color      : var(--majorstroke);
                 border-radius         : 1rem;
-                border                : thick solid var(--minorshade);
+                border                : thick groove var(--minorshade);
                 padding               : 1rem;
             }
             #adbox h4, #adbox h3, #adbox span {
@@ -530,8 +533,13 @@
                 object-fit            : contain;
                 margin                : 1rem;
                 border-radius         : 0.2rem;
-                border                : medium outset var(--glassshade);
+                border                : medium outset var(--majorcolor);
                 padding               : 0.4rem;
+            }
+            #shuai:active {
+                border-style          : inset;
+                transform             : translateY(1%);
+                filter                : brightness(0.9);
             }
             #graph {
                 width                 : clamp(6rem, 30vw, 31rem);
@@ -636,6 +644,14 @@
                 flex-shrink           : 0;
                 flex-grow             : 1;
             }
+            .sincere:not(#jbguang):not(#jbguang) {
+                background            : linear-gradient(to right, #47b, #536);
+                border-radius         : 100vh;
+                color                 : #fff;
+                text-shadow           : none;
+                box-shadow            : 0 0.1em 0.2em #847;
+                border                : thin solid #fff;
+            }
             @keyframes  esin   {
                 0%        { opacity: 1; }
                 90%, 100% { opacity: 0; }
@@ -659,7 +675,10 @@
                 from, to { background-color: var(--minorshade); }
             }*/
             @keyframes startin {
-                0% { opacity: 0; transform: translateY(-24px); }
+                0% { opacity: 0; transform: translateY(-1.5rem); }
+            }
+            @keyframes startout {
+                0% { opacity: 0; transform: translateY(1.5rem); }
             }
             @keyframes format {
                 0%   { transform: translateX(-0.4rem); }
@@ -797,7 +816,7 @@
                 <h3 id="pasteh">或者，直接粘贴选项：</h3>
                 <div id="pastebox">
                     <input type="text" id="paste" placeholder="在这里粘贴选项">
-                    <button type="button" id="subm" onclick="subm()">提交</button>
+                    <button type="button" id="subm" class="sincere" onclick="subm()">提交</button>
                 </div>
                 <label id="format" for="paste">D好帅</label>
             </main>
@@ -845,7 +864,7 @@
             </section>
             <nav id="backbox">
                 <p id="tip">这里本来应该是一个回退按钮，但是由于你还没答题，所以这里啥也没有。</p>
-                <button type="button" id="goback" onclick="goback()" tabindex="0">我的妈点错了。</button>
+                <button type="button" id="goback" class="sincere" onclick="goback()" tabindex="0">我的妈点错了。</button>
             </nav>
         </div>
         <footer id="foter"><p>D很帅你知道吗？</p></footer>
@@ -2128,9 +2147,6 @@
                 if (!Android) {
                     //检测到安卓玩家直接坠机
                     mdiv.classList.add('webkitstroke');
-                    highlite.style.textShadow = "0 0 0.1em var(--minorshade)";
-                } else {
-                    highlite.style.textShadow = `${getComputedStyle(highlite).textShadow}${', 0 0 0.2em var(--minorshade)'.repeat(4)}`;
                 }
             })();
             //bjlisnr你毕业了🧑‍🎓
