@@ -108,7 +108,7 @@
                     text-shadow       : var(--strokestyle);
                 }
             }
-            #maindiv button img, #maindiv button:not(#switch, .sincere) {
+            #maindiv button:not(#copy) img, #maindiv button:not(#switch, .sincere) {
                 box-shadow            : 0 0.05em 0.1em -0.05em var(--minorshade), inset 0 0.05em 0.2em -0.05em var(--glassshade);
             }
             #highlite:not(.webkitstroke #highlite) {
@@ -187,10 +187,6 @@
                 font-size             : 1.2rem;
                 background-color      : var(--glass);
             }
-            #maindiv section[style*="display: none"] :is(h1, h2, h3, p, span, button), #maindiv main[style*="display: none"] :is(h1, h2, h3, p, span, button) {
-                display               : none;
-                animation             : none;
-            }
             #maindiv button:focus {
                 outline               : 0 0 0.2em var(--minorshade);
             }
@@ -267,7 +263,7 @@
                 height                : auto;
                 max-width             : 95vw;
                 max-height            : 95vh;
-                background            : linear-gradient(180deg, var(--minorshade) -50%, var(--majorstroke) 30%);
+                background            : linear-gradient(180deg, var(--minorshade) -50%, var(--majorstroke) 100%);
                 outline               : thin dashed var(--majorstroke);
                 h3, p, label {
                     margin            : 1rem 0;
@@ -479,7 +475,7 @@
                 width                 : 100%;
                 color                 : var(--minorcolor);
                 margin                : 0;
-                padding               : 1cqw;
+                padding               : 1cqh;
                 -webkit-tap-highlight-color : var(--minorshade);
             }
             #copyright {
