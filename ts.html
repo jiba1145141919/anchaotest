@@ -28,6 +28,7 @@
             html {
                 transition            : --majorcolor 0.5s ease-out, --minorcolor 0.5s ease-out, --minorshade 0.5s ease-out, --majorstroke 0.5s ease-out, --glass 0.5s ease-out, --tips 0.5s ease-out, --glassshade 0.5s ease-out;
                 background            : linear-gradient(to bottom, #678 80%, var(--minorshade));
+                font-size             : 100%;
             }
             h1, h2, h3, p, a, label, span, button, header, footer, section, article, img, nav, main, div, progress {
                 box-sizing            : border-box;
@@ -102,19 +103,13 @@
             #maindiv label {
                 color                 : var(--tips);
             }
-            #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p:not(nav), #maindiv span, #maindiv caption, #maindiv label {
+            #maindiv h1, #maindiv h2, #maindiv h3, #maindiv p:not(nav), #maindiv span, #maindiv caption, #maindiv label, #maindiv button:not(#switch) {
                 &:not(.webkitstroke &) {
                     text-shadow       : var(--strokestyle);
                 }
             }
-            #maindiv button:not(#switch, .webkitstroke button, .sincere), #maindiv button span:not(.webkitstroke span) {
-                text-shadow           : var(--strokestyle), 0 0.07em 0.05em var(--glassshade);
-            }
             #maindiv button img, #maindiv button:not(#switch, .sincere) {
                 box-shadow            : 0 0.05em 0.1em -0.05em var(--minorshade), inset 0 0.05em 0.2em -0.05em var(--glassshade);
-            }
-            #maindiv progress {
-                box-shadow            : 0 2px 6px -2px var(--minorshade);
             }
             #highlite:not(.webkitstroke #highlite) {
                 text-shadow           : var(--strokestyle), 0 0 0.2em var(--minorshade);
@@ -122,11 +117,8 @@
             @supports ((paint-order: stroke fill) and (-webkit-text-stroke: 1px #000)) {
                 .webkitstroke :is(p, h1, h2, h3, span, caption, label, button:not(#switch, .sincere)) {
                 /* .webkitstroke */
-                    &:not(button, #highlite, button span) {
+                    &:not(#highlite) {
                         text-shadow     : none;
-                    }
-                    &:is(button) {
-                        text-shadow     : 0 0.05em 0.05em var(--glassshade);
                     }
                     &#highlite {
                         text-shadow     : 0 0 0.1em var(--minorshade);
@@ -180,8 +172,13 @@
                 font-weight           : 500;
                 -webkit-appearance    : none;
                 appearance            : none;
-                -webkit-tap-highlight-color : var(--minorshade);
-            } 
+                &:not(.sincere) {
+                    -webkit-tap-highlight-color : var(--minorshade);
+                }
+                &.sincere {
+                    -webkit-tap-highlight-color : #cafa;
+                }
+            }
             #maindiv button:not(#goback) {
                 display               : flex;
             }
@@ -190,7 +187,7 @@
                 font-size             : 1.2rem;
                 background-color      : var(--glass);
             }
-            #maindiv section[style*="display: none"] :is(h1, h2, p, span, button), #maindiv main[style*="display: none"] :is(h1, h2, p, span, button) {
+            #maindiv section[style*="display: none"] :is(h1, h2, h3, p, span, button), #maindiv main[style*="display: none"] :is(h1, h2, h3, p, span, button) {
                 display               : none;
                 animation             : none;
             }
@@ -198,15 +195,9 @@
                 outline               : 0 0 0.2em var(--minorshade);
             }
             #maindiv:not(#jbguang):not(#jbguang):not(#jbguang):not(#jbguang) button:active {
-                filter                : brightness(1.1);
-                box-shadow            : none;
+                filter                : brightness(1.1) saturate(0.5);
                 transform             : translateY(4%);
-                &:not(.webkitstroke button) {
-                    text-shadow       : var(--strokestyle);
-                }
-                &.webkitstroke button {
-                    text-shadow       : none;
-                }
+                overflow              : hidden;
             }
             #maindiv table {
                 border-collapse       : collapse;
@@ -308,9 +299,11 @@
             }
             #start, #goback {
                 display               : inline-flex;
-                margin                : 1rem;
-                min-width             : clamp(9rem, 25vw, 31rem);
-                aspect-ratio          : 4 / 1;
+                margin                : 0.5rem;
+                max-width             : 90%;
+                max-height            : 90%;
+                width                 : 16rem;
+                height                : 4rem;
             }
             #switch {
                 color                 : transparent;
@@ -434,6 +427,8 @@
                 position              : relative;
                 bottom                : 0;
                 left                  : 0;
+                margin                : 0;
+                padding               : 0;
             }
             #goback {
                 display               : none;
@@ -458,7 +453,7 @@
                 align-items           : center;
                 background-color      : var(--majorstroke);
                 border-radius         : 1rem;
-                border                : thick groove var(--minorshade);
+                border                : thick solid var(--minorshade);
                 padding               : 1rem;
             }
             #adbox h4, #adbox h3, #adbox span {
@@ -483,8 +478,9 @@
                 height                : 100%;
                 width                 : 100%;
                 color                 : var(--minorcolor);
-                margin                : 0
-                padding               : 0.5rem;
+                margin                : 0;
+                padding               : 1cqw;
+                -webkit-tap-highlight-color : var(--minorshade);
             }
             #copyright {
                 display               : flex;
@@ -523,21 +519,19 @@
                 height                : 100%;
                 width                 : 65%;
                 margin                : 0;
-                padding               : 1rem 0;
+                padding               : 1cqh 0;
             }
             #shuai {
-                width                 : 35%;
-                height                : 100%;
-                background-image      : linear-gradient(155deg, var(--glass), var(--minorshade));
+                max-width             : 30%;
+                max-height            : 100%;
+                aspect-ratio          : 1 / 1;
                 display               : block;
                 object-fit            : contain;
-                margin                : 1rem;
-                border-radius         : 0.2rem;
-                border                : medium outset var(--majorcolor);
-                padding               : 0.4rem;
+                margin                : 0 0 0 5cqw;
+                border-radius         : 3cqh;
+                padding               : 0;
             }
             #shuai:active {
-                border-style          : inset;
                 transform             : translateY(1%);
                 filter                : brightness(0.9);
             }
@@ -638,19 +632,25 @@
             }
             /*你也一起来耍起吧耍起耍起 耍起耍起耍起耍起 耍起耍 起耍起*/
             .Qbutton {
-                width                 : clamp(12.5rem, 70vw, 50rem);
+                width                 : 70vw;
                 min-height            : 3rem;
                 flex-basis            : 100%;
                 flex-shrink           : 0;
                 flex-grow             : 1;
             }
             .sincere:not(#jbguang):not(#jbguang) {
-                background            : linear-gradient(to right, #47b, #536);
+                background            : linear-gradient(to right, #68b, #546);
                 border-radius         : 100vh;
                 color                 : #fff;
                 text-shadow           : none;
-                box-shadow            : 0 0.1em 0.2em #847;
+                box-shadow            : 0 0.2em 0.1em -0.1rem #d9b9;
                 border                : thin solid #fff;
+            }
+            .Qbutton, .Qtitle {
+                /*这就是，加好看，shadow的下场。*/
+                contain-intrinsic-size : auto 67px;
+                content-visibility     : auto;
+                overflow               : visible;
             }
             @keyframes  esin   {
                 0%        { opacity: 1; }
@@ -1781,33 +1781,15 @@
             const eachprog    = code => nowQelem().querySelectorAll('.Qremain').forEach(code);
             const eachbutt    = code => nowQelem().querySelectorAll( 'button' ).forEach(code);
             const widow       = { notwaiting : true };
-            widow.Qeachtext   = function(code) {mdiv.querySelectorAll(`#${nowQbox()} :is(h2, span, p:not(nav p))`).forEach(code);};
-            widow.Beachtext   = function(code) {mdiv.querySelectorAll(     '#blkjvnb :is(h1, p:not(nav p))'      ).forEach(code);};
-            widow.Feachtext   = function(code) {mdiv.querySelectorAll(     '#finpage :is(h2, p:not(nav p))'      ).forEach(code);};
-            const swit        =  sw  => switc.textContent      = sw;
-            const stron       =  a   => a    .style.willChange = "-webkit-text-stroke";
-            const stroff      =  b   => b    .style.willChange = "auto";
-            /*
-            我觉得这个地方。太恶心了，肯定看不懂。所以我解释一下。
-            顶上是不是有Qeachtext、Beachtext、Feachtext？注意，这个Beachtext不是沙滩文本。Q是Qbox系列，B是主界面blkjvnb，F是测试结果界面finpage。
-            这一串三元表达式是在判断用户浏览到了哪个界面，也就是在判断某页面有没有显示。“显示” 也就是 display !== none。
-            然后我就闲的没事想给这个切换主题添加will change。其实啥用都没有
-                     ⬇️*/
+            const swit        =   sw   => switc.textContent  = sw;
             const changetheme = async (them, sw) => {
-                const box = blkjv.style.display !== "none" ? 
-                    "B" : 
-                    finpa.style.display !== "none" ? 
-                        "F" :  
-                        "Q";
                 const pro = new Promise(resolve => {
-                    widow[`${box}eachtext`](stron);
                     htmlobj.dataset.theme     = them;
                     switc  .style  .animation = "esin 0.5s ease-in 1 forwards";
                     switc  .addEventListener('animationend', resolve, { once: true });
                 });
                 await pro;
                 swit(sw);
-                widow[`${box}eachtext`](stroff);
                 switc.style.animation = "esout 0.5s ease-out 1 forwards";
             };
             const getQbox = disp => nowQelem().style.display = disp;
@@ -1869,10 +1851,17 @@
                 yourchoice.push(ans);
                 //永远怀念 litebtn 动画（因为贼机儿麻烦和性能太烂被删除）
                 if (numberlet >= Que.length) {
-                    if (shadowabled.length >= Que.length) shatest = () => {};
+                    shadowabled.length >= Que.length && (shatest = () => {});
                     final();
                 } else {
                     numberlet ++;
+                    let ani = [];
+                    animatedQ.forEach(a => {
+                        if (a.closest(nowQbox())) {
+                            a.style.willChange = "transform";
+                            ani.push(a);
+                        }
+                    });
                     getQbox("flex");
                     eachprog(a => {
                         a.value = numberlet - 2;
@@ -1880,6 +1869,7 @@
                     });
                     maxtop = gettop(); 
                     shatest();
+                    ani.length && ani.forEach(a => a.style.willChange = "auto");
                 }
             }
             function goback() {
@@ -1935,17 +1925,20 @@
                 const alphachoice = [];
                 yourchoice.forEach(nowchoice => alphachoice.push(Alphabet[nowchoice]));
                 choices.textContent = alphachoice.join(', ');
+                
                 const copyscore = [...score];
                 [...score].sort((a, b) => b - a).slice(0, 3).forEach(a => {
                     top3.push(copyscore.indexOf(a));
                     copyscore[copyscore.indexOf(a)] = null;
                 });
+                
                 top3.forEach((a, b) =>
                     Object.assign(document.getElementById(`result${b + 1}`), {
                         innerHTML : `<span>结果${b + 1}</span><img src="${links[a]}" alt="${charnames[a]}的立绘">`,
                         onclick   : setfinpa.bind(null, a)
                     })
                 );
+                
                 setfinpa(top3[0]);
                 getQbox("none");
                 finpa.style.display = "flex";
@@ -1977,11 +1970,14 @@
                     format.textContent = "D好帅";
                     yourchoice.push(...paste.value.split(/,\s*/).map(function(a, b) {
                         a = Alphabet.indexOf(a);
+                        //indexOf找不到值会返回-1
                         if (a === -1) throw new Error('黑蓝牛逼');
-                        if (Object.values(Que[b])[0][a - 1] === void 0) throw new Error('米米世界');
+                        if (!Object.values(Que[b])[0][a - 1]) throw new Error('米米世界');
+                        // Que数组第b索引题 > Ov去除题目（键） > 去掉Ov自带外层包裹的数组，拿到选项数组 > 用户输入的选项存在 ？ 继续 ： 报错
                         return a;
                     }));
-                    if (yourchoice.length !== Que.length) throw new Error('大雾有800米高的大几把')
+                    if (yourchoice.length === Que.length) throw new Error('大雾有800米高的大几把');
+                    
                     sta();
                     getQbox("none");
                     numberlet = Que.length;
@@ -1989,8 +1985,9 @@
                 } catch(e) {
                     yourchoice.length      = 0;
                     format.textContent     = "格式不正确";
+                    const b                = format.style.animation;
                     format.style.animation = "format 0.3s ease 1";
-                    format.addEventListener("animationend", () => format.style.animation = "none", { once: true });
+                    format.addEventListener("animationend", () => format.style.animation = b, { once: true });
                 }
             }
             function heilan() {
@@ -2005,24 +2002,24 @@
             function copyfun() {
                 const success = a => copyla.textContent = `复制成功✨！${a}`;
                 const failed  = e => copyla.textContent = `发生错误💥：${e}`;
-                if (navigator.clipboard) {
+                
+                if (navigator.clipboard) 
                     navigator.clipboard.writeText(sharetext.textContent)
                     .then(() => success(''))
                     .catch(e => failed(e));
-                } else {
+                else {
                     const textcopy = document.createElement('textarea');
                     textcopy.value = sharetext.textContent;
                     document.body.appendChild(textcopy);
                     
                     textcopy.select();
-                    const state = document.execCommand('copy');
-
+                    document.execCommand('copy')? success('提示可能不准确（不安全环境）') : failed('未知错误');
+                    
                     document.body.removeChild(textcopy);
-
-                    state? success('提示可能不准确（不安全环境）') : failed('未知错误');
                 }
             }
             const shadowabled = ["buttb15", "buttb16"];
+
             let   shatest     = function() {
                 requestAnimationFrame(
                     () => {
@@ -2031,11 +2028,13 @@
                             if (maxtop > 0) {
                                 shadowabled.push(buttb.id);
                                 createsha(buttb);
-                                const bboxup      = code => buttb.querySelector( '.up' ).style.visibility = code;
-                                const bboxdown    = code => buttb.querySelector('.down').style.visibility = code;
+                                
+                                const bboxup   = code => buttb.querySelector( '.up' ).style.visibility = code;
+                                const bboxdown = code => buttb.querySelector('.down').style.visibility = code;
                                 buttb.addEventListener("scroll", function() {
                                     if (widow.notwaiting) {
                                         widow.notwaiting = false;
+                                        
                                         requestAnimationFrame(
                                             () => {
                                                 if (this.scrollTop < 1) {
@@ -2051,6 +2050,7 @@
                                         );
                                     }
                                 }, { passive: true });
+                                
                                 bboxup("hidden");
                             } else if (buttb.style.padding !== "0.8rem") {
                                 buttb.style.padding = "0.8rem";
@@ -2063,16 +2063,20 @@
             blkjv  .style.display = "flex";
             backbox.style.display = "flex";
             finpa  .style.display = "none";
+
             for (let Qnum = 1; Qnum <= Que.length; Qnum ++) {
+                
                 const Qnow    = Que[Qnum - 1];
                 const Qtitle  = Object.keys  (Qnow)[0];
                 const Answers = Object.values(Qnow)[0];
+                
                 const Qb      = Object.assign(document.createElement('section'), {
                     id          : "Qbox" + Qnum,
                     className   : "Qbox"
                 });
                 const title   = Object.assign(document.createElement('h2'), {
                     id          : "Q" + Qnum,
+                    className   : "Qtitle",
                     innerHTML   : Qnum + ". " + Qtitle
                 });
                 const prog    = Object.assign(document.createElement('progress'), {
@@ -2097,6 +2101,7 @@
                 });
                 Qb  .append(title,  prob  );
                 prob.append(prog , percent);
+                
                 let ans = 0;
                 for (const As of Answers) {
                     ans ++;
@@ -2112,10 +2117,14 @@
                     }))(document.createElement('button'));
                     buttb.append(Alpha, Question);
                 }
+                
                 buttb.prepend    (buttnum);
                 Qb   .appendChild( buttb );
                 mdiv .prepend    (  Qb   );
             }
+
+            const animatedQ = [14, 15, 16, '15_1', '16_1'].map(d => document.getElementById(`Q${d}`));
+
             charnames.forEach((character, code) => {
                 const newtr  = document.createElement('tr');
                 const newtd1 = Object.assign(document.createElement('td'), {
@@ -2127,9 +2136,11 @@
                 const newtd3 = Object.assign(document.createElement('td'), {
                     id          : `P${code}`
                 });
+                
                 newtr  .append     (newtd1, newtd2, newtd3);
                 sctable.appendChild(newtr                 );
             });
+
             async function android() {
                 const ios = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
                 if (!ios) return true;
