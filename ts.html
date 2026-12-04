@@ -1796,7 +1796,7 @@
             let   maxtop;
             const darktf = window.matchMedia('(prefers-color-scheme: dark)');
             function windowtheme() {
-                htmlobj.dataset.theme = darktf.matches? 
+                htmlobj.dataset.theme = darktf.matches ? 
                     (
                         swit("🌙"),
                         'night'
@@ -1847,7 +1847,10 @@
                 yourchoice.push(ans);
                 //永远怀念 litebtn 动画（因为贼机儿麻烦和性能太烂被删除）
                 if (numberlet >= Que.length) {
-                    shadowabled.length >= Que.length && (shatest = () => {});
+                    if (shadowabled) {
+                        shadowabled.length >= Que.length && (shatest = () => {});
+                        shadowabled = null;
+                    }
                     final();
                 } else {
                     numberlet ++;
@@ -1962,30 +1965,34 @@
             }
             function subm() {
                 yourchoice.length = 0;
-                try {
+                SBwangyi: {
+                    widow.err          = false;
                     format.textContent = "D好帅";
                     yourchoice.push(...paste.value.split(/,\s*/).map(function(a, b) {
                         a = Alphabet.indexOf(a);
                         //indexOf找不到值会返回-1
-                        if (a === -1) throw new Error('黑蓝牛逼');
-                        if (!Object.values(Que[b])[0][a - 1]) throw new Error('米米世界');
+                        a === -1 && (widow.err = "不存在的选项滚木滚木滚木"); //throw '黑蓝牛逼'
+                        Object.values(Que[b])[0][a - 1] || (widow.err = "题目选项越界"); //throw '米米世界'
                         // Que数组第b索引题 > Ov去除题目（键） > 去掉Ov自带外层包裹的数组，拿到选项数组 > 用户输入的选项存在 ？ 继续 ： 报错
                         return a;
                     }));
-                    if (yourchoice.length === Que.length) throw new Error('大雾有800米高的大几把');
+                    yourchoice.length === Que.length || (widow.err = "选项长度异常"); //throw '大雾有800米高的大几把'
+                    if (widow.err) { submerr(widow.err); break SBwangyi; }
                     
                     sta();
                     getQbox("none");
                     numberlet = Que.length;
                     final();
-                } catch(e) {
-                    yourchoice.length      = 0;
-                    format.textContent     = "格式不正确";
-                    const b                = format.style.animation;
-                    format.style.animation = "format 0.3s ease 1";
-                    format.addEventListener("animationend", () => format.style.animation = b, { once: true });
+                    delete widow.err;
                 }
             }
+            function submerr(e) {
+                delete widow.err;
+                yourchoice.length      = 0;
+                format.textContent     = `格式不正确：${e}`;
+                format.style.animation = "format 0.3s ease 1";
+            }
+            format.addEventListener("animationend", () => format.style.animation = 'none');
             function heilan() {
                 disfinal();
                 finback();
@@ -2014,9 +2021,9 @@
                     document.body.removeChild(textcopy);
                 }
             }
-            const shadowabled = ["buttb15", "buttb16"];
+            let shadowabled = ["buttb15", "buttb16"];
 
-            let   shatest     = function() {
+            let shatest     = function() {
                 requestAnimationFrame(
                     () => {
                         const buttb = document.getElementById(`buttb${numberlet}`);
@@ -2157,7 +2164,12 @@
                 }
             })();
             //bjlisnr你毕业了🧑‍🎓
-            location.protocol === "http:" && alert(`注意：\n在公网使用http协议访问此网站可能有风险。将链接前缀改成https来解决。location.protocol: ${location.protocol}`);
+            widow.secure = window.isSecureContext;
+            widow.http   = location.protocol;
+            widow.http === "http:" && (alert(`注意：\n在公网使用http协议访问此网站可能有风险。将链接前缀改成https来解决。location.protocol: ${widow.http}`), widow.secure && alert(`提示：\n检测到当前是安全上下文，可能无需进一步处理。window.isSecureContext: ${widow.secure}`));
+            widow.secure || alert(`提示：\n你所在的浏览器环境不安全，可能导致网页内容被篡改（概率很低）window.isSecureContext: ${widow.secure}`);
+            delete widow.secure;
+            delete widow.http;
         </script>
     </body>
 </html>
