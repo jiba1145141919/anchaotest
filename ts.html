@@ -109,7 +109,7 @@
                 }
             }
             #maindiv button:not(#copy) img, #maindiv button:not(#switch, .sincere) {
-                box-shadow            : 0 0.05em 0.1em -0.05em var(--minorshade), inset 0 0.05em 0.2em -0.05em var(--glassshade);
+                box-shadow            : 0 0.05em 0.07em -0.05em var(--minorshade), inset 0 0.05em 0.15em -0.05em var(--glassshade);
             }
             #highlite:not(.webkitstroke #highlite) {
                 text-shadow           : var(--strokestyle), 0 0 0.2em var(--minorshade);
@@ -639,7 +639,7 @@
                 border-radius         : 100vh;
                 color                 : #fff;
                 text-shadow           : none;
-                box-shadow            : 0 0.2em 0.1em -0.1rem #d9b9;
+                box-shadow            : 0 0.1em 0.15em -0.1rem #d9bc;
                 border                : thin solid #fff;
             }
             .Qbutton, .Qtitle {
@@ -1965,32 +1965,36 @@
             }
             function subm() {
                 yourchoice.length = 0;
-                SBwangyi: {
-                    widow.err          = false;
+                try {
+                    if (!paste.value) throw "啥也没输";
+                    let weirdchoice = 0;
+                    //索引时跳过返回-1的选择
+                    yourchoice.push(...paste.value.toUpperCase().split(/,\s*/).map(
+                        function(a, b) {
+                            if (!a) { weirdchoice ++; return -1; }
+                            if (!Que[b - weirdchoice]) { weirdchoice ++; return -1; }
+                            console.log(a);
+                            a = Alphabet.indexOf(a);
+                            //indexOf找不到值会返回-1 //throw '黑蓝牛逼'
+                            if (Object.values(Que[b - weirdchoice])[0][a - 1] === void 0) throw "选项不存在滚木滚木滚木"; //throw '米米世界'
+                            // Que数组第b索引题 > Ov去除题目（键） > 去掉Ov自带外层包裹的数组，拿到选项数组 > 用户输入的选项存在 ？ 继续 ： 报错
+                            return a;
+                        }
+                    ));
+                    yourchoice.splice(0, Infinity, ...yourchoice.filter(a => a + 1));
+                    console.log(yourchoice);
+                    if (yourchoice.length !== Que.length) throw "选项长度异常"; //throw '大雾有800米高的大几把'
+
                     format.textContent = "D好帅";
-                    yourchoice.push(...paste.value.split(/,\s*/).map(function(a, b) {
-                        a = Alphabet.indexOf(a);
-                        //indexOf找不到值会返回-1
-                        a === -1 && (widow.err = "不存在的选项滚木滚木滚木"); //throw '黑蓝牛逼'
-                        Object.values(Que[b])[0][a - 1] || (widow.err = "题目选项越界"); //throw '米米世界'
-                        // Que数组第b索引题 > Ov去除题目（键） > 去掉Ov自带外层包裹的数组，拿到选项数组 > 用户输入的选项存在 ？ 继续 ： 报错
-                        return a;
-                    }));
-                    yourchoice.length === Que.length || (widow.err = "选项长度异常"); //throw '大雾有800米高的大几把'
-                    if (widow.err) { submerr(widow.err); break SBwangyi; }
-                    
                     sta();
                     getQbox("none");
                     numberlet = Que.length;
                     final();
-                    delete widow.err;
+                } catch(e) {
+                    yourchoice.length      = 0;
+                    format.textContent     = `格式不正确：${e}`;
+                    format.style.animation = "format 0.3s ease 1";
                 }
-            }
-            function submerr(e) {
-                delete widow.err;
-                yourchoice.length      = 0;
-                format.textContent     = `格式不正确：${e}`;
-                format.style.animation = "format 0.3s ease 1";
             }
             format.addEventListener("animationend", () => format.style.animation = 'none');
             function heilan() {
